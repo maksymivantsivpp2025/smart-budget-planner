@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог фінансових стратегій — Розумний бюджет</title>
+  <meta name="description" content="Асинхронний каталог перевірених стратегій бюджетування та заощаджень із data.json: правило 50/30/20, нульовий бюджет, Kakeibo, ОВДП та подушка безпеки.">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://smart-budget-planner.vercel.app/strategies.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg">
+
+  <meta property="og:title" content="Каталог фінансових стратегій — Розумний бюджет">
+  <meta property="og:description" content="Фільтруйте стратегії за категорією та рівнем, зберігайте обрані методики у localStorage.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://smart-budget-planner.vercel.app/strategies.html">
+  <meta property="og:image" content="https://smart-budget-planner.vercel.app/assets/images/og-cover.webp">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sb_theme');
+        var isDark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <link rel="stylesheet" href="./css/tailwind.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </noscript>
+</head>
+<body class="bg-brand-bg text-slate-900 dark:bg-brand-dark dark:text-slate-50 font-sans antialiased overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 px-4 py-2 rounded-lg bg-emerald-700 text-white font-semibold">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <a href="./index.html" class="flex items-center gap-2.5 shrink-0 rounded-lg p-1" aria-label="Розумний бюджет — на головну">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="38" height="38" class="w-9 h-9 rounded-lg">
+          <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+            Розумний <span class="text-emerald-700 dark:text-emerald-400">бюджет</span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Головна навігація">
+          <a href="./index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Головна</a>
+          <a href="./planner.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Облік бюджету</a>
+          <a href="./goals.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Калькулятор цілей</a>
+          <a href="./strategies.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Стратегії</a>
+          <a href="./about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Про проєкт</a>
+          <a href="./contacts.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Контакти</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-pressed="true" aria-label="Перемкнути тему оформлення" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-600 text-xs font-semibold min-h-[44px] transition">
+            <i id="theme-icon-sun" class="fas fa-sun text-amber-400 hidden" aria-hidden="true"></i>
+            <i id="theme-icon-moon" class="fas fa-moon text-slate-700" aria-hidden="true"></i>
+            <span id="theme-toggle-label" class="hidden sm:inline">Світла</span>
+          </button>
+          <a href="./planner.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold text-sm min-h-[44px] transition">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Планувальник</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 min-h-[44px] min-w-[44px]" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити навігаційне меню">
+            <i id="menu-icon-bars" class="fas fa-bars text-lg" aria-hidden="true"></i>
+            <i id="menu-icon-close" class="fas fa-times text-lg hidden" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="./index.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Головна</a>
+        <a href="./planner.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Облік бюджету</a>
+        <a href="./goals.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Калькулятор цілей</a>
+        <a href="./strategies.html" aria-current="page" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Стратегії</a>
+        <a href="./about.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Про проєкт</a>
+        <a href="./contacts.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Контакти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">
+            Каталог фінансових стратегій та шаблонів
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+            Підбірка перевірених методик управління грошима, завантажена асинхронно з <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">data.json</code> за допомогою <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-xs">fetch()</code>.
+          </p>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 text-xs sm:text-sm font-semibold text-amber-900 dark:text-amber-300">
+          <i class="fas fa-bookmark" aria-hidden="true"></i>
+          <span>В обраному: <span id="saved-strategies-count">0</span></span>
+        </div>
+      </div>
+
+      <!-- Панель фільтрів -->
+      <section aria-labelledby="filters-heading" class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-soft-card dark:shadow-dark-card space-y-4">
+        <h2 id="filters-heading" class="sr-only">Фільтрація та пошук стратегій</h2>
+
+        <div id="strategy-category-filters" class="flex flex-wrap gap-2"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-center pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div>
+            <label for="strategy-search" class="sr-only">Пошук стратегій</label>
+            <input id="strategy-search" type="search" placeholder="Пошук за назвою або ключовим словом..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-500 min-h-[44px]">
+          </div>
+          <div>
+            <label for="strategy-difficulty" class="sr-only">Рівень складності</label>
+            <select id="strategy-difficulty" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm text-slate-900 dark:text-white min-h-[44px]">
+              <option value="all">Будь-який рівень</option>
+              <option value="Початковий">Початковий</option>
+              <option value="Середній">Середній</option>
+              <option value="Просунутий">Просунутий</option>
+            </select>
+          </div>
+          <div>
+            <label for="strategy-sort" class="sr-only">Сортування</label>
+            <select id="strategy-sort" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm text-slate-900 dark:text-white min-h-[44px]">
+              <option value="rate-desc">Найвища норма заощаджень</option>
+              <option value="rate-asc">Найменша норма заощаджень</option>
+              <option value="title-asc">За алфавітом (А–Я)</option>
+            </select>
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 cursor-pointer min-h-[44px]">
+            <input id="strategy-saved-only" type="checkbox" class="w-4 h-4 rounded text-emerald-700">
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Лише обрані</span>
+          </label>
+        </div>
+      </section>
+
+      <p id="strategies-visible-count" class="text-xs font-semibold text-slate-600 dark:text-slate-400">Завантаження каталогу…</p>
+
+      <!-- Сітка карток -->
+      <section aria-labelledby="catalog-grid-title">
+        <h2 id="catalog-grid-title" class="sr-only">Список фінансових стратегій</h2>
+        <div id="strategies-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="strategies-empty" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-3">
+          <p class="font-display font-bold text-lg text-slate-900 dark:text-white">За вашим запитом стратегій не знайдено</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Спробуйте змінити категорію, складність або очистити пошуковий запит.</p>
+          <button id="strategies-reset-filters" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold text-sm min-h-[44px]">
+            Скинути всі фільтри
+          </button>
+        </div>
+
+        <div id="strategies-error" class="hidden rounded-2xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40 p-8 text-center space-y-3">
+          <p class="font-display font-bold text-lg text-rose-900 dark:text-rose-200">Не вдалося завантажити data.json</p>
+          <p class="text-sm text-rose-800 dark:text-rose-300">Перевірте підключення та запустіть сторінку через HTTP-сервер.</p>
+          <button id="strategies-retry-btn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-semibold text-sm min-h-[44px]">
+            Повторити запит
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Модальне вікно кроків стратегії -->
+  <div id="strategy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="strategy-modal-title">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 shadow-dark-card space-y-4">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p id="strategy-modal-badge" class="text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider"></p>
+          <h2 id="strategy-modal-title" class="font-display font-extrabold text-xl text-slate-900 dark:text-white mt-1">Деталі фінансової стратегії</h2>
+        </div>
+        <button id="strategy-modal-close" type="button" aria-label="Закрити вікно" class="w-11 h-11 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-emerald-500 flex items-center justify-center shrink-0">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="strategy-modal-summary" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-2">Покроковий план впровадження:</h3>
+        <ol id="strategy-modal-steps" class="list-decimal list-inside space-y-2"></ol>
+      </div>
+      <div class="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-4">
+        <p class="text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase mb-1">Головна перевага</p>
+        <p id="strategy-modal-pros" class="text-sm text-slate-800 dark:text-slate-200"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="32" height="32" class="w-8 h-8 rounded-lg">
+          <span class="font-display font-bold text-base text-slate-900 dark:text-white">Розумний бюджет</span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Вебдодаток для планування особистих доходів, витрат і заощаджень. Усі розрахунки виконуються локально у браузері.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Основні модулі</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./index.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Головна сторінка</a></li>
+          <li><a href="./planner.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Облік доходів і витрат</a></li>
+          <li><a href="./goals.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Калькулятор цілей</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Матеріали та сервіс</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./strategies.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Каталог стратегій (JSON)</a></li>
+          <li><a href="./about.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Про проєкт та галерея</a></li>
+          <li><a href="./contacts.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Контакти та QR-доступ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Інформація про автора</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Виконав: ст. гр. ПП-24 Іванців Максим Богданович.<br>
+          НУ «Львівська політехніка», ІКНІ, Кафедра САП, 2026.<br>
+          <a href="https://github.com/maksymivantsivpp2025/smart-budget-planner" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Репозиторій GitHub ↗</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./js/theme.js"></script>
+  <script defer src="./js/data-service.js"></script>
+  <script defer src="./js/navigation.js"></script>
+  <script defer src="./js/catalog.js"></script>
+  <script defer src="./js/analytics.js"></script>
+</body>
+</html>

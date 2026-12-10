@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Про проєкт, візуальна галерея та FAQ — Розумний бюджет</title>
+  <meta name="description" content="Архітектура фінансового планувальника Розумний бюджет, фінансова методологія, інтерактивна галерея Fancybox унікальних ШІ-ілюстрацій та часті запитання.">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://smart-budget-planner.vercel.app/about.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg">
+
+  <meta property="og:title" content="Про проєкт та візуальна галерея — Розумний бюджет">
+  <meta property="og:description" content="Методологія 50/30/20, складний відсоток, галерея кастомних ШІ-активів у WebP та відповіді на часті запитання.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://smart-budget-planner.vercel.app/about.html">
+  <meta property="og:image" content="https://smart-budget-planner.vercel.app/assets/images/og-cover.webp">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sb_theme');
+        var isDark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <link rel="stylesheet" href="./css/tailwind.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  </noscript>
+</head>
+<body class="bg-brand-bg text-slate-900 dark:bg-brand-dark dark:text-slate-50 font-sans antialiased overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 px-4 py-2 rounded-lg bg-emerald-700 text-white font-semibold">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <a href="./index.html" class="flex items-center gap-2.5 shrink-0 rounded-lg p-1" aria-label="Розумний бюджет — на головну">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="38" height="38" class="w-9 h-9 rounded-lg">
+          <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+            Розумний <span class="text-emerald-700 dark:text-emerald-400">бюджет</span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Головна навігація">
+          <a href="./index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Головна</a>
+          <a href="./planner.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Облік бюджету</a>
+          <a href="./goals.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Калькулятор цілей</a>
+          <a href="./strategies.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Стратегії</a>
+          <a href="./about.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Про проєкт</a>
+          <a href="./contacts.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Контакти</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-pressed="true" aria-label="Перемкнути тему оформлення" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-600 text-xs font-semibold min-h-[44px] transition">
+            <i id="theme-icon-sun" class="fas fa-sun text-amber-400 hidden" aria-hidden="true"></i>
+            <i id="theme-icon-moon" class="fas fa-moon text-slate-700" aria-hidden="true"></i>
+            <span id="theme-toggle-label" class="hidden sm:inline">Світла</span>
+          </button>
+          <a href="./planner.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold text-sm min-h-[44px] transition">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Планувальник</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 min-h-[44px] min-w-[44px]" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити навігаційне меню">
+            <i id="menu-icon-bars" class="fas fa-bars text-lg" aria-hidden="true"></i>
+            <i id="menu-icon-close" class="fas fa-times text-lg hidden" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="./index.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Головна</a>
+        <a href="./planner.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Облік бюджету</a>
+        <a href="./goals.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Калькулятор цілей</a>
+        <a href="./strategies.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Стратегії</a>
+        <a href="./about.html" aria-current="page" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Про проєкт</a>
+        <a href="./contacts.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Контакти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="py-10 md:py-14 space-y-16">
+    <!-- 1. Місія та методологія -->
+    <section aria-labelledby="about-hero-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <h1 id="about-hero-title" class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">
+          Про вебпродукт «Розумний бюджет»
+        </h1>
+        <p class="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+          Вебдодаток створено як комплексний клієнтський продукт (MVP) для персонального фінансового планування. Архітектура побудована на принципах семантичного HTML5, попередньо скомпільованого Tailwind CSS та чистого модульного JavaScript із повним захистом від XSS і граничних помилок введення.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-soft-card dark:shadow-dark-card">
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">1. Local-First архітектура</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Усі операції, збережені цілі, закладки та тема інтерфейсу зберігаються безпосередньо у <code class="text-xs px-1 py-0.5 rounded bg-slate-100 dark:bg-slate-800">localStorage</code> без передачі приватних фінансів третім особам.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-soft-card dark:shadow-dark-card">
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">2. Інженерна точність формул</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Калькулятор цілей моделює щомісячну капіталізацію складного відсотка, підтримує податкову ставку 23% для депозитів, дисконтування на інфляцію та захист від нескінченних циклів.
+          </p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-soft-card dark:shadow-dark-card">
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-2">3. Доступність WCAG 2.2 AA</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Світла й темна теми спроєктовані з перевіреним контрастом тексту, клавіатурними фокусами та коректними ARIA-атрибутами для скрінрідерів.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Галерея ШІ-ілюстрацій (Fancybox v5) -->
+    <section aria-labelledby="gallery-title" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <h2 id="gallery-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+          Галерея візуальних концепцій (ШІ-дизайн у WebP)
+        </h2>
+        <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          Унікальні 3D-ілюстрації згенеровано спеціально для проєкту без стокових фото й оптимізовано у формат WebP. Натисніть на будь-яку картку для перегляду у Fancybox v5.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="./assets/images/gallery/budget-planning.webp" data-fancybox="sb-gallery" data-caption="Інтелектуальне планування сімейного та особистого бюджету" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/budget-planning.webp" alt="Ізометрична ілюстрація цифрового гаманця та планування бюджету" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Планування гаманця</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Систематизація регулярних доходів і витрат</p>
+          </div>
+        </a>
+
+        <a href="./assets/images/gallery/expense-analytics.webp" data-fancybox="sb-gallery" data-caption="Автоматичний аналіз структури витрат за категоріями" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/expense-analytics.webp" alt="Ізометрична кільцева діаграма аналітики витрат" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Аналітика категорій</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Кільцеві та стовпчикові діаграми в реальному часі</p>
+          </div>
+        </a>
+
+        <a href="./assets/images/gallery/compound-growth.webp" data-fancybox="sb-gallery" data-caption="Моделювання накопичень за складним відсотком" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/compound-growth.webp" alt="Ізометричне зростання накопичень і кришталевий сейф" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Сила складного відсотка</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Траєкторія капіталу з реінвестуванням</p>
+          </div>
+        </a>
+
+        <a href="./assets/images/gallery/balance-50-30-20.webp" data-fancybox="sb-gallery" data-caption="Збалансований розподіл бюджету 50% потреби / 30% бажання / 20% резерв" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/balance-50-30-20.webp" alt="Три скляні колони пропорції бюджету 50 30 20" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Баланс 50 / 30 / 20</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Автоматичне відстеження лімітів кошиків</p>
+          </div>
+        </a>
+
+        <a href="./assets/images/gallery/emergency-shield.webp" data-fancybox="sb-gallery" data-caption="Фінансова подушка безпеки для захисту від непередбачуваних витрат" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/emergency-shield.webp" alt="Смарагдовий захисний щит фінансового резерву" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Резервний щит</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Планування фонду на 3–6 місяців</p>
+          </div>
+        </a>
+
+        <a href="./assets/images/gallery/multi-device-sync.webp" data-fancybox="sb-gallery" data-caption="Адаптивний інтерфейс для смартфонів, планшетів та десктопів" class="group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-soft-card dark:shadow-dark-card block">
+          <img src="./assets/images/gallery/multi-device-sync.webp" alt="Ноутбук і смартфон із фінансовими графіками" width="960" height="640" loading="lazy" class="w-full h-52 object-cover group-hover:scale-105 transition duration-300">
+          <div class="p-4">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Fluid-адаптивність</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">Зручне керування з будь-якого екрана</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. FAQ -->
+    <section aria-labelledby="faq-title" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 id="faq-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 dark:text-white mb-6">
+        Часті запитання (завантажено з data.json)
+      </h2>
+      <div id="faq-list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="32" height="32" class="w-8 h-8 rounded-lg">
+          <span class="font-display font-bold text-base text-slate-900 dark:text-white">Розумний бюджет</span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Вебдодаток для планування особистих доходів, витрат і заощаджень. Усі розрахунки виконуються локально у браузері.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Основні модулі</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./index.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Головна сторінка</a></li>
+          <li><a href="./planner.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Облік доходів і витрат</a></li>
+          <li><a href="./goals.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Калькулятор цілей</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Матеріали та сервіс</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./strategies.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Каталог стратегій (JSON)</a></li>
+          <li><a href="./about.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Про проєкт та галерея</a></li>
+          <li><a href="./contacts.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Контакти та QR-доступ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Інформація про автора</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Виконав: ст. гр. ПП-24 Іванців Максим Богданович.<br>
+          НУ «Львівська політехніка», ІКНІ, Кафедра САП, 2026.<br>
+          <a href="https://github.com/maksymivantsivpp2025/smart-budget-planner" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Репозиторій GitHub ↗</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+  <script defer src="./js/theme.js"></script>
+  <script defer src="./js/data-service.js"></script>
+  <script defer src="./js/navigation.js"></script>
+  <script defer src="./js/plugins.js"></script>
+  <script defer src="./js/analytics.js"></script>
+</body>
+</html>
