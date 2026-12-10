@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти, зворотний зв’язок та QR-доступ — Розумний бюджет</title>
+  <meta name="description" content="Форма зворотного зв’язку з клієнтською RegEx-валідацією, генератор QR-коду швидкого доступу до застосунку та інтерактивна мапа кафедри САП НУЛП.">
+  <meta name="theme-color" content="#020617">
+  <link rel="canonical" href="https://smart-budget-planner.vercel.app/contacts.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo.svg">
+
+  <meta property="og:title" content="Контакти та зворотний зв’язок — Розумний бюджет">
+  <meta property="og:description" content="Форма запиту з RegEx-перевіркою, мапа розташування та клієнтський генератор QR-кодів.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="https://smart-budget-planner.vercel.app/contacts.html">
+  <meta property="og:image" content="https://smart-budget-planner.vercel.app/assets/images/og-cover.webp">
+
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sb_theme');
+        var isDark = saved ? saved === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <link rel="stylesheet" href="./css/tailwind.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </noscript>
+</head>
+<body class="bg-brand-bg text-slate-900 dark:bg-brand-dark dark:text-slate-50 font-sans antialiased overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 px-4 py-2 rounded-lg bg-emerald-700 text-white font-semibold">Перейти до основного вмісту</a>
+
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+        <a href="./index.html" class="flex items-center gap-2.5 shrink-0 rounded-lg p-1" aria-label="Розумний бюджет — на головну">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="38" height="38" class="w-9 h-9 rounded-lg">
+          <span class="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">
+            Розумний <span class="text-emerald-700 dark:text-emerald-400">бюджет</span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Головна навігація">
+          <a href="./index.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Головна</a>
+          <a href="./planner.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Облік бюджету</a>
+          <a href="./goals.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Калькулятор цілей</a>
+          <a href="./strategies.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Стратегії</a>
+          <a href="./about.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-emerald-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-emerald-400 dark:hover:bg-slate-900 transition">Про проєкт</a>
+          <a href="./contacts.html" aria-current="page" class="px-3 py-2 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Контакти</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-pressed="true" aria-label="Перемкнути тему оформлення" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-200 hover:border-emerald-600 text-xs font-semibold min-h-[44px] transition">
+            <i id="theme-icon-sun" class="fas fa-sun text-amber-400 hidden" aria-hidden="true"></i>
+            <i id="theme-icon-moon" class="fas fa-moon text-slate-700" aria-hidden="true"></i>
+            <span id="theme-toggle-label" class="hidden sm:inline">Світла</span>
+          </button>
+          <a href="./planner.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold text-sm min-h-[44px] transition">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            <span>Планувальник</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 min-h-[44px] min-w-[44px]" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити навігаційне меню">
+            <i id="menu-icon-bars" class="fas fa-bars text-lg" aria-hidden="true"></i>
+            <i id="menu-icon-close" class="fas fa-times text-lg hidden" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+        <a href="./index.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Головна</a>
+        <a href="./planner.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Облік бюджету</a>
+        <a href="./goals.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Калькулятор цілей</a>
+        <a href="./strategies.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Стратегії</a>
+        <a href="./about.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Про проєкт</a>
+        <a href="./contacts.html" aria-current="page" class="block px-3 py-2.5 rounded-lg text-sm font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">Контакти</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="py-10 md:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 dark:text-white">
+          Зворотний зв’язок, контакти та мобільний QR
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+          Надішліть запитання чи пропозицію через форму з RegEx-валідацією або сформуйте QR-код для швидкого відкриття проєкту зі смартфона.
+        </p>
+      </div>
+
+      <section aria-labelledby="contact-form-section" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Форма з клієнтською валідацією RegEx -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-soft-card dark:shadow-dark-card">
+          <h2 id="contact-form-section" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-5">
+            Форма зворотного зв’язку (RegEx)
+          </h2>
+
+          <form id="contact-form" novalidate class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Ваше ім’я *</label>
+                <input id="contact-name" type="text" autocomplete="name" required placeholder="Максим Іванців" aria-describedby="error-contact-name" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-500 min-h-[44px]">
+                <p id="error-contact-name" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="contact-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Електронна пошта *</label>
+                <input id="contact-email" type="email" autocomplete="email" required placeholder="name@lpnu.ua" aria-describedby="error-contact-email" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-500 min-h-[44px]">
+                <p id="error-contact-email" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="contact-phone" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Телефон (+380XXXXXXXXX) *</label>
+                <input id="contact-phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="+380671234567" aria-describedby="error-contact-phone" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-500 min-h-[44px]">
+                <p id="error-contact-phone" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="contact-topic" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Тема звернення *</label>
+                <select id="contact-topic" required aria-describedby="error-contact-topic" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2.5 text-sm text-slate-900 dark:text-white min-h-[44px]">
+                  <option value="">Оберіть тему...</option>
+                  <option value="budget-consult">Консультація з фінансового планування</option>
+                  <option value="feature-request">Пропозиція нової функції або категорії</option>
+                  <option value="bug-report">Повідомити про помилку інтерфейсу</option>
+                  <option value="academic">Запит щодо навчального проєкту</option>
+                </select>
+                <p id="error-contact-topic" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label for="contact-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Повідомлення *</label>
+                <span id="contact-message-counter" class="text-xs text-slate-600 dark:text-slate-400">0 / 500</span>
+              </div>
+              <textarea id="contact-message" rows="4" maxlength="500" required placeholder="Опишіть ваше запитання або відгук (мінімум 10 символів)..." aria-describedby="error-contact-message" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-500"></textarea>
+              <p id="error-contact-message" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+            </div>
+
+            <div>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="contact-consent" type="checkbox" required aria-describedby="error-contact-consent" class="mt-0.5 w-5 h-5 rounded text-emerald-700">
+                <span class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                  Погоджуюся на локальну демонстраційну перевірку введених даних без передачі на зовнішні комерційні сервери.
+                </span>
+              </label>
+              <p id="error-contact-consent" class="hidden mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400" role="alert"></p>
+            </div>
+
+            <button type="submit" class="w-full py-3 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:hover:bg-emerald-400 dark:text-slate-950 font-semibold text-sm min-h-[48px] transition">
+              <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i>Надіслати повідомлення
+            </button>
+          </form>
+        </div>
+
+        <!-- Права колонка: QR-генератор + Контактні картки -->
+        <aside aria-labelledby="qr-heading" class="lg:col-span-5 space-y-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-soft-card dark:shadow-dark-card space-y-4">
+            <h2 id="qr-heading" class="font-display font-bold text-lg text-slate-900 dark:text-white">
+              QR-код швидкого доступу (Level H)
+            </h2>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Відскануйте QR-код камерою смартфона або згенеруйте власний код із рівнем відновлення 30%.
+            </p>
+
+            <div class="flex flex-col items-center justify-center p-4 rounded-xl bg-white border border-slate-200">
+              <div id="qr-code-container" class="flex items-center justify-center min-h-[192px] min-w-[192px]"></div>
+            </div>
+
+            <div>
+              <label for="qr-url-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">URL для кодування</label>
+              <input id="qr-url-input" type="url" value="https://smart-budget-planner.vercel.app/" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white min-h-[44px]">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <button id="qr-generate-btn" type="button" class="py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold text-xs sm:text-sm min-h-[44px]">
+                Оновити QR
+              </button>
+              <button id="qr-download-btn" type="button" class="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-xs sm:text-sm min-h-[44px]">
+                Завантажити PNG
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-600 dark:text-slate-400 break-all">
+              Текстове посилання для доступності:
+              <a id="qr-fallback-link" href="https://smart-budget-planner.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">https://smart-budget-planner.vercel.app/</a>
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-soft-card dark:shadow-dark-card space-y-3 text-sm">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white">Реквізити розробника</h3>
+            <p class="text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Автор:</strong> Іванців Максим Богданович (гр. ПП-24)</p>
+            <p class="text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Email:</strong> <a href="mailto:maksym.ivantsiv.pp.2025@lpnu.ua" class="text-emerald-700 dark:text-emerald-400 hover:underline">maksym.ivantsiv.pp.2025@lpnu.ua</a></p>
+            <p class="text-slate-600 dark:text-slate-300"><strong class="text-slate-900 dark:text-white">Локація:</strong> м. Львів, вул. С. Бандери, 12 (НУЛП, Кафедра САП)</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Мапа -->
+      <section aria-labelledby="map-heading">
+        <h2 id="map-heading" class="font-display font-bold text-xl text-slate-900 dark:text-white mb-4">
+          Розташування університету та кафедри САП
+        </h2>
+        <div class="map-frame-box border border-slate-200 dark:border-slate-800 shadow-soft-card dark:shadow-dark-card">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2573.329917567392!2d24.008481515709175!3d49.83625817939535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x473add79af0e4d9d%3A0xa95470e031eb25c6!2z0J3QsNGG0ZbQvtC90LDQu9GM0L3QuNC5INGD0L3RltCy0LXRgNGB0LjRgtC10YIgItCb0YzQstGW0LLRgdGM0LrQsCDQv9C-0LvRltGC0LXRhdC90ZbQutCwIg!5e0!3m2!1suk!2sua!4v1700000000000" title="Карта розташування НУ Львівська політехніка" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Модальне вікно успішного надсилання -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-dark-card space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+            <i class="fas fa-check text-lg" aria-hidden="true"></i>
+          </span>
+          <h2 id="success-modal-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">Звернення прийнято!</h2>
+        </div>
+        <button id="modal-close-btn" type="button" aria-label="Закрити вікно" class="w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="modal-summary-text" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="flex justify-end">
+        <button id="modal-confirm-btn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white dark:bg-emerald-500 dark:text-slate-950 font-semibold text-sm min-h-[44px]">
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-12 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/icons/logo.svg" alt="Логотип Розумний бюджет" width="32" height="32" class="w-8 h-8 rounded-lg">
+          <span class="font-display font-bold text-base text-slate-900 dark:text-white">Розумний бюджет</span>
+        </div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Вебдодаток для планування особистих доходів, витрат і заощаджень. Усі розрахунки виконуються локально у браузері.
+        </p>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Основні модулі</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./index.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Головна сторінка</a></li>
+          <li><a href="./planner.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Облік доходів і витрат</a></li>
+          <li><a href="./goals.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Калькулятор цілей</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Матеріали та сервіс</h3>
+        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+          <li><a href="./strategies.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Каталог стратегій (JSON)</a></li>
+          <li><a href="./about.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Про проєкт та галерея</a></li>
+          <li><a href="./contacts.html" class="hover:text-emerald-700 dark:hover:text-emerald-400">Контакти та QR-доступ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-3">Інформація про автора</h3>
+        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          Виконав: ст. гр. ПП-24 Іванців Максим Богданович.<br>
+          НУ «Львівська політехніка», ІКНІ, Кафедра САП, 2026.<br>
+          <a href="https://github.com/maksymivantsivpp2025/smart-budget-planner" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">Репозиторій GitHub ↗</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script defer src="./js/theme.js"></script>
+  <script defer src="./js/data-service.js"></script>
+  <script defer src="./js/navigation.js"></script>
+  <script defer src="./js/validation.js"></script>
+  <script defer src="./js/plugins.js"></script>
+  <script defer src="./js/analytics.js"></script>
+</body>
+</html>

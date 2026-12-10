@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smart-budget-planner.vercel.app/sitemap.xml
