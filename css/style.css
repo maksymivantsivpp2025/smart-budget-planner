@@ -1,0 +1,164 @@
+/* ==========================================================================
+   Фінансовий планувальник «Розумний бюджет» — Кастомні стилі та дизайн-токени
+   Підтримка Light Mode (:root) та Dark Mode (html.dark) за WCAG 2.2 AA
+   ========================================================================== */
+
+:root {
+  --sb-bg: #f8fafc;
+  --sb-surface: #ffffff;
+  --sb-surface-alt: #f1f5f9;
+  --sb-border: #cbd5e1;
+  --sb-text: #0f172a;
+  --sb-text-muted: #475569;
+  --sb-accent: #047857;
+  --sb-accent-bright: #10b981;
+  --sb-focus: #047857;
+  --sb-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+}
+
+html.dark {
+  --sb-bg: #020617;
+  --sb-surface: #0f172a;
+  --sb-surface-alt: #1e293b;
+  --sb-border: #1e293b;
+  --sb-text: #f8fafc;
+  --sb-text-muted: #94a3b8;
+  --sb-accent: #10b981;
+  --sb-accent-bright: #34d399;
+  --sb-focus: #34d399;
+  --sb-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Гарантоване приховування неактивних іконок Font Awesome до/після завантаження */
+.fa.hidden,
+.fas.hidden,
+.far.hidden,
+.fab.hidden {
+  display: none !important;
+}
+
+/* Чіткий фокус-контур для клавіатурної навігації (Accessibility / WCAG) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sb-focus);
+  outline-offset: 2px;
+}
+
+/* Декоративний фоновий градієнт Hero-секції */
+.hero-mesh-light {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.12), transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.10), transparent 44%);
+}
+
+html.dark .hero-mesh-light {
+  background-color: #020617;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(16, 185, 129, 0.16), transparent 44%),
+    radial-gradient(circle at 88% 24%, rgba(6, 182, 212, 0.12), transparent 44%);
+}
+
+/* Фіксовані контейнери графіків Chart.js для усунення CLS (Cumulative Layout Shift) */
+.chart-box-doughnut {
+  position: relative;
+  width: 100%;
+  height: 290px;
+}
+
+.chart-box-bar {
+  position: relative;
+  width: 100%;
+  height: 290px;
+}
+
+.chart-box-line {
+  position: relative;
+  width: 100%;
+  height: 330px;
+}
+
+/* Адаптивний контейнер карти Google Maps */
+.map-frame-box {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.map-frame-box iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Захист від FOUC для слайдера відгуків Swiper.js до моменту ініціалізації */
+.testimonials-swiper:not(.swiper-initialized) .swiper-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.testimonials-swiper:not(.swiper-initialized) .swiper-slide:nth-child(n + 4) {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .testimonials-swiper:not(.swiper-initialized) .swiper-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .testimonials-swiper:not(.swiper-initialized) .swiper-slide:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .testimonials-swiper:not(.swiper-initialized) .swiper-wrapper {
+    grid-template-columns: 1fr;
+  }
+  .testimonials-swiper:not(.swiper-initialized) .swiper-slide:nth-child(n + 2) {
+    display: none;
+  }
+}
+
+.testimonials-swiper .swiper-slide {
+  height: auto;
+}
+
+/* Доступні toast-сповіщення замість блокуючих alert() */
+.sb-toast {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 80;
+  max-width: 24rem;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  box-shadow: 0 20px 35px -10px rgba(2, 6, 23, 0.35);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Повага до налаштувань зменшення руху користувача */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
