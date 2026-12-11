@@ -3,7 +3,7 @@
 Повноцінний 6-сторінковий клієнтський вебдодаток (MVP) для планування особистих доходів, витрат і заощаджень, розроблений у межах самостійної роботи з дисципліни **«Технології веб-розробки та дизайну»** (Варіант № 10).
 
 - **Автор:** Іванців Максим Богданович, студент групи ПП-24 (ІКНІ, Кафедра САП, НУ «Львівська політехніка»)
-- **Жива версія (Vercel):** https://smart-budget-planner.vercel.app/
+- **Жива версія (Vercel):** https://smart-budget-planner-tau.vercel.app/
 - **Дзеркало (GitHub Pages):** https://maksymivantsivpp2025.github.io/smart-budget-planner/
 - **Репозиторій GitHub:** https://github.com/maksymivantsivpp2025/smart-budget-planner
 

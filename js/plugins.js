@@ -200,7 +200,7 @@
 
     var initialUrl = (urlInput && urlInput.value.trim()) || window.location.origin + '/';
     if (!isValidHttpUrl(initialUrl)) {
-      initialUrl = 'https://smart-budget-planner.vercel.app/';
+      initialUrl = 'https://smart-budget-planner-tau.vercel.app/';
       if (urlInput) {
         urlInput.value = initialUrl;
       }

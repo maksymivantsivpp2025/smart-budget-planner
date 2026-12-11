@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smart-budget-planner.vercel.app/sitemap.xml
+Sitemap: https://smart-budget-planner-tau.vercel.app/sitemap.xml
